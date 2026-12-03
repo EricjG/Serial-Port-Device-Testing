@@ -1,0 +1,162 @@
+{
+  "devices": [
+    {
+      "manufacturer": "SIMCom",
+      "model": "SIM7080",
+      "type": "Cellular Module",
+      "short_description": "",
+      "long_description": "",
+      "controllers": [
+        {
+          "vid": "0x0403"
+        }
+      ],
+      "serial_parameters": {
+        "baud_rates": [115200],
+        "data_bits": 8,
+        "parity": "None",
+        "stop_bits": 1,
+        "flow_control": "None"
+      },
+      "commands": {
+        "initialize": {
+          "message": "AT\r",
+          "pause_ms": 1000
+        },
+        "identify": {
+          "message": "AT+GMM\r",
+          "pause_ms": 2000
+        }
+      },
+      "response": {
+        "regex": "SIMCOM_(?P<model>SIM7080)",
+        "device_column": "{manufacturer} {model}",
+        "append_response": false
+      }
+    },
+    {
+      "manufacturer": "MUX Wiring",
+      "model": "MB607",
+      "type": "Body Control Module",
+      "short_description": "Body Control Module",
+      "long_description": "BCM with 7-Inputs 6-Outputs & CAN bus",
+      "controllers": [
+        {
+          "vid": "0x10C4",
+          "pid": "0xEA60"
+        },
+        {
+          "vid": "0x067B",
+          "pid": "0x2303"
+        }
+      ],
+      "serial_parameters": {
+        "baud_rates": [460800, 115200],
+        "data_bits": 8,
+        "parity": "None",
+        "stop_bits": 1,
+        "flow_control": "None"
+      },
+      "commands": {
+        "reset": {
+          "line": "DTR",
+          "run_state": "High",
+          "reset_state": "Low",
+          "pulse_ms": 100,
+          "wait_for": "Press CR key for command Debug Mode",
+          "timeout_ms": 1000
+        },
+        "initialize": {
+          "steps": [
+            {"pause_ms": 10},
+            {"send": "\r"},
+            {"pause_ms": 10},
+            {"send": "debug\r"},
+            {"pause_ms": 10},
+            {"send": "\r"},
+            {"pause_ms": 100}
+          ],
+          "expect": "Enter Command",
+          "timeout_ms": 1000
+        },
+        "identify": {
+          "message": "I\r",
+          "pause_ms": 1000
+        }
+      },
+      "response": {
+        "regex": "RevP(?P<revision>\\d+\\.\\d+)\\s+(?P<date>\\d+/\\d+/\\d+)",
+        "device_column": "Revision {revision}",
+        "append_response": true
+      }
+    },
+    {
+      "manufacturer": "Rohde & Schwarz",
+      "model": "HMP4040",
+      "type": "Power Supply",
+      "short_description": "",
+      "long_description": "",
+      "controllers": [
+        {
+          "vid": "0x04D2"
+        }
+      ],
+      "serial_parameters": {
+        "baud_rates": [9600],
+        "data_bits": 8,
+        "parity": "None",
+        "stop_bits": 1,
+        "flow_control": "None"
+      },
+      "commands": {
+        "initialize": {
+          "message": "",
+          "pause_ms": 1000
+        },
+        "identify": {
+          "message": "*idn?\r",
+          "pause_ms": 1000
+        }
+      },
+      "response": {
+        "regex": "(?P<manufacturer>Rohde & Schwarz), (?P<model>HMP4040), (?P<serial>\\d+), (?P<firmware>\\d+\\.\\d+)",
+        "device_column": "{manufacturer} {model} (S/N: {serial}, FW: {firmware})",
+        "append_response": false
+      }
+    },
+    {
+      "manufacturer": "ESO",
+      "model": "S-Woom32",
+      "type": "",
+      "short_description": "",
+      "long_description": "",
+      "controllers": [
+        {
+          "vid": "0x11F0"
+        }
+      ],
+      "serial_parameters": {
+        "baud_rates": [9600],
+        "data_bits": 8,
+        "parity": "None",
+        "stop_bits": 1,
+        "flow_control": "None"
+      },
+      "commands": {
+        "initialize": {
+          "message": "",
+          "pause_ms": 1000
+        },
+        "identify": {
+          "message": "",
+          "pause_ms": 1000
+        }
+      },
+      "response": {
+        "regex": "",
+        "device_column": "{manufacturer} {model}",
+        "append_response": false
+      }
+    }
+  ]
+}
